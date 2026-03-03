@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const pokemonList = [
+            {id:"P001",name: "Pikachu" ,type:"Electric", level:36, hp:40},
+            {id:"P002",name: "Abomasnow" ,type:"Ice", level:37, hp:41},
+            {id:"P003",name: "Abra" ,type:"Psychic", level:38, hp:42},
+            {id:"P004",name: "Absolo" ,type:"Dark", level:39, hp:43}
+        ];
+        const createPokemon = () => {
+            let Id = prompt("Enter Id:");
+
+
+            let name = prompt("Enter name:");
+
+
+            let level = parseInt(prompt("Enter level:"));
+
+
+            let hp = prompt("Enter hp");
+
+            let type = prompt("Enter type:");
+
+            let pokemon = {
+                id: pokemonList.length > 0 ? pokemonList[pokemonList.length - 1].id + 1 : 1,
+                name: name,
+                level: level,
+                hp: hp,
+                type: type,
+            };
+
+            pokemonList.push(pokemon);
+        };
+
+        const showTeamLineup = (pokemonList) => {
+            let format = pokemonList.map((pokemon) => `ID: ${pokemon.id} - Name: ${student.name} - Level: ${pokemon.level} - Hp: ${pokemon.hp} - Type: ${pokemon.type}`);
+            return alert(format.join("\n"));
+        }
+
+
+        let choice;
+        do {
+            let menu = "===== Pokémon Team Manager =====\n";
+            menu += "1. Create Team Lineup\n";
+            menu += "2. Add Pokémon\n";
+            menu += "3. Delete Pokémon\n";
+            menu += "4. Show the team lineup \n";
+            menu += "5. Pokémon information update:\n";
+            menu += "6. Find Pokémon\n";
+            menu += "7. Filter Pokémon by type\n";
+            menu += "8. Calculate the total strength of the team.\n";
+            menu += "9. Arrange the team by level.\n";
+            menu += "10.Check team balance by type (Type Coverage Check)\n";
+            menu += "=========================================\n";
+            menu += "Enter your choice:";
+            choice = Number(prompt(menu));
+
+            switch (choice) {
+                case 1:
+                    createPokemon();
+                    break;
+                case 2:
+                    
+                    break;
+                case 3:
+                    
+                    break;
+                case 4:
+                    showTeamLineup(pokemonList)
+                    break;
+                case 5:
+                    
+                    break;
+                case 6:
+                    
+                    break;
+                case 7:
+
+                    break;
+                case 8:
+
+                    break;
+                case 9:
+
+                    break;
+                case 10:
+
+                break;
+                default:
+                    alert("Invalid Value");
+                    break;
+            }
+        } while (choice != 0);
+    </script>
+</body>
+
+</html>
